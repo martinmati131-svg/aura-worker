@@ -5,4 +5,4 @@ compatibility_date = "2026-10-22"
 [[d1_databases]]
 binding = "AURA_DB"
 database_name = "aura-db"
-database_id = "your-actual-d1-database-id"
+database_id = "<paste-real-d1-uuid-here>"
