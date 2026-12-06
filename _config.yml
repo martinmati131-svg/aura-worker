@@ -1,0 +1,4 @@
+title: aura-worker
+theme: minima
+header_pages
+  - telemetry.md
