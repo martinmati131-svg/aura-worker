@@ -1,4 +1,5 @@
 title: aura-worker
 theme: minima
 header_pages
+-docs.md
   - telemetry.md
