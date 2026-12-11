@@ -1,4 +1,5 @@
 export interface Env {
+  AI: Ai;
   DB?: D1Database;
   AUTH_EMAIL?: string;
   AUTH_PASSWORD?: string;
@@ -109,6 +110,13 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    }
+
+    if (url.pathname === "/api/ai" && request.method === "POST") {
+      const body = await request.json().catch(() => ({} as { prompt?: string }));
+      const prompt = (body.prompt || "What is the origin of the phrase 'Hello, World'?").trim();
+      const answer = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", { prompt });
+      return jsonResponse({ ok: true, answer }, 200, origin);
     }
 
     if (url.pathname === "/api/login" && request.method === "POST") {
