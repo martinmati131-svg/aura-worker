@@ -13,7 +13,7 @@ permalink: /telemetry/
 
 <div id="aura-pair-box" style="margin: 1rem 0; padding: 1rem; border: 1px solid #d0d7de; border-radius: 6px;">
   <label for="worker-url"><strong>Worker URL</strong></label><br />
-  <input id="worker-url" type="url" value="https://aura-worker.YOUR-SUBDOMAIN.workers.dev" style="width: 100%; max-width: 480px; margin: 0.25rem 0 0.75rem; padding: 0.4rem;" /><br />
+  <input id="worker-url" type="url" value="https://aura-worker.martinmati131.workers.dev" style="width: 100%; max-width: 480px; margin: 0.25rem 0 0.75rem; padding: 0.4rem;" /><br />
 
   <label for="pair-code"><strong>One-Time Pairing Code</strong></label><br />
   <input id="pair-code" type="text" placeholder="Paste pairing code from /api/pair/create" style="width: 100%; max-width: 320px; margin: 0.25rem 0 0.75rem; padding: 0.4rem;" />
