@@ -1,0 +1,47 @@
+<section id="aura-blog">
+  <h2>Aura Intelligence Feed</h2>
+  <ul id="aura-blog-posts">
+    <li>Loading latest posts…</li>
+  </ul>
+</section>
+
+<script>
+  window.renderAuraBlog = function (data) {
+    const list = document.getElementById("aura-blog-posts");
+    if (!list) return;
+
+    const entries = (data && data.feed && data.feed.entry) || [];
+    list.textContent = "";
+
+    if (!entries.length) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "https://auraintelligence1.blogspot.com";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Visit Aura Intelligence on Blogger";
+      li.appendChild(a);
+      list.appendChild(li);
+      return;
+    }
+
+    entries.slice(0, 8).forEach((entry) => {
+      const title = (entry.title && entry.title.$t) || "Untitled";
+      const linkObj = (entry.link || []).find((l) => l.rel === "alternate");
+      const href = (linkObj && linkObj.href) || "https://auraintelligence1.blogspot.com";
+
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = title;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  };
+</script>
+<script
+  src="https://auraintelligence1.blogspot.com/feeds/posts/default?alt=json-in-script&callback=renderAuraBlog"
+  async
+></script>
