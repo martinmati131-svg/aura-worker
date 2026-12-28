@@ -5,7 +5,7 @@ compatibility_date = "2026-10-22"
 [[d1_databases]]
 binding = "AURA_DB"
 database_name = "aura-db"
-database_id = "<paste-real-d1-uuid-here>"
+database_id = "<a71d6fb5-d4f7-43dd-982c-00d1f4f62c72 >"
 
 [ai]
 binding = "AI"
